@@ -1,3 +1,28 @@
 {
-  "certifications": []
+  "certifications": [
+    {
+      "name": "DevOps Pre-Requisite Course",
+      "issuer": "KodeKloud",
+      "year": "Dec 2026",
+      "href": "/certificates/kodekloud-devops-prerequisite.pdf"
+    },
+    {
+      "name": "Kubernetes for the Absolute Beginners",
+      "issuer": "KodeKloud",
+      "year": "Nov 2026",
+      "href": "/certificates/kodekloud-kubernetes-for-beginners.pdf"
+    },
+    {
+      "name": "Fundamentals of DevOps",
+      "issuer": "KodeKloud",
+      "year": "Nov 2026",
+      "href": "/certificates/kodekloud-fundamentals-of-devops.pdf"
+    },
+    {
+      "name": "12 Factor App",
+      "issuer": "KodeKloud",
+      "year": "Nov 2026",
+      "href": "/certificates/kodekloud-12-factor-app.pdf"
+    }
+  ]
 }

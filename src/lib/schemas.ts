@@ -99,7 +99,7 @@ const certification = z.object({
   name: z.string(),
   issuer: z.string(),
   year: z.string(),
-  href: z.string().url().optional(),
+  href: z.union([z.string().url(), z.string().startsWith("/")]).optional(),
 });
 export type Certification = z.infer<typeof certification>;
 export const certificationSchema = z.object({
