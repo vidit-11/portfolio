@@ -2,7 +2,7 @@
   "projects": [
     {
       "name": "Self-hosted HA Kubernetes Platform",
-      "description": "A proof of concept: three desktop PCs running a highly available k3s cluster (embedded etcd, so it keeps working if one node goes down), set up with Ansible. CI builds the image and updates the tag in a Helm config repo, then Argo CD syncs the change to the cluster. Secrets live in a self-hosted Infisical and reach pods through its Kubernetes operator. Traefik handles ingress and TLS, and Argo CD and Infisical are only reachable from the LAN. I kept a log of the 28 problems I hit and how I fixed each one.",
+      "description": "A proof of concept: three desktop PCs running a highly available k3s cluster (embedded etcd, so it keeps working if one node goes down), set up with Ansible. Argo CD deploys a Spring Boot service from a Helm config repo and syncs every change to the cluster. Next step: CI that builds immutable SHA-tagged images and commits the new tag to that repo. Secrets live in a self-hosted Infisical and reach pods through its Kubernetes operator. Traefik handles ingress and TLS, and Argo CD and Infisical are only reachable from the LAN. I kept a log of the 28 problems I hit and how I fixed each one.",
       "status": "maintained",
       "tags": [
         "k3s",
@@ -37,7 +37,7 @@
             "label": "Users",
             "x": 70,
             "y": 55,
-            "note": "Only ports 80 and 443 are open. The Kubernetes API isn't exposed; I use a VPN for remote admin."
+            "note": "Only ports 80 and 443 are forwarded on the router. The Kubernetes API (6443) stays on the LAN."
           },
           {
             "id": "traefik",
@@ -94,7 +94,7 @@
       "pipeline": {
         "groups": [
           {
-            "label": "CI · GitHub Actions",
+            "label": "CI · GitHub Actions (planned)",
             "x": 15,
             "y": 115,
             "w": 475,
@@ -121,35 +121,35 @@
             "label": "git push main",
             "x": 240,
             "y": 50,
-            "note": "Pushing to the target branch starts the pipeline."
+            "note": "Planned: pushing to the target branch starts the pipeline."
           },
           {
             "id": "build",
             "label": "Build/test/push",
             "x": 415,
             "y": 150,
-            "note": "Runs tests, builds the Docker image and pushes it to the private registry, tagged with the commit SHA."
+            "note": "Planned: run tests, build the Docker image and push it to the private registry, tagged with the commit SHA."
           },
           {
             "id": "clone",
             "label": "Clone config",
             "x": 240,
             "y": 150,
-            "note": "Checks out the config repo with a token that can only push to that repo. CI has no access to the cluster."
+            "note": "Planned: check out the config repo with a token that can only push to that repo, so CI never needs cluster access."
           },
           {
             "id": "bump",
             "label": "Bump Helm tag",
             "x": 75,
             "y": 150,
-            "note": "Updates image.tag in the service's values.yaml, then commits and pushes. If another build pushed first, it rebases and retries."
+            "note": "Planned: update image.tag in the service's values.yaml, then commit and push. Today the chart uses :latest, so Argo CD can't see new builds."
           },
           {
             "id": "argocd",
             "label": "Argo CD",
             "x": 75,
             "y": 250,
-            "note": "Picks up the new commit in the config repo and renders the chart again. CI never talks to the Kubernetes API."
+            "note": "Picks up the new commit in the config repo and renders the chart again. Nothing outside the cluster talks to the Kubernetes API."
           },
           {
             "id": "sync",

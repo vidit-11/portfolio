@@ -2,7 +2,7 @@
   "stack": [
     {
       "category": "orchestration",
-      "items": ["Kubernetes", "k3s", "Docker", "Helm", "etcd"]
+      "items": ["Kubernetes", "k3s", "HPA", "Docker", "Helm", "etcd"]
     },
     {
       "category": "ci/cd",
@@ -26,6 +26,10 @@
     {
       "category": "secrets",
       "items": ["Infisical", "ansible-vault"]
+    },
+    {
+      "category": "databases",
+      "items": ["MySQL", "PostgreSQL", "Flyway"]
     },
     {
       "category": "scripting",

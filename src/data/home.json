@@ -6,7 +6,7 @@
   "avatar": "/img/avatar.png",
   "headline": "I help teams ship faster and break less.",
   "about": [
-    "I'm a DevOps Engineer at Qpaix Infitech. I joined as an intern in January 2026 and went full-time in August. Most of my work is looking after our k3s clusters and monitoring on production servers, CI/CD pipelines for 80+ apps, and deployments for Gujarat Government projects.",
+    "I'm a DevOps Engineer at Qpaix Infitech. I joined as an intern in January 2026 and went full-time in August. Most of my work is running our k3s clusters and monitoring in production, CI/CD for 100+ apps, and infrastructure for Gujarat Government projects, including autoscaling with Terraform on GCP and Kubernetes HPA.",
     "I also built a highly available k3s cluster on desktop PCs to try out GitOps with Argo CD and secrets management with Infisical."
   ],
   "status": {
@@ -17,13 +17,13 @@
   "stats": [
     {
       "title": "Apps on CI/CD",
-      "value": "80+",
+      "value": "100+",
       "note": "React, Java and Python"
     },
     {
-      "title": "Delivery speed",
-      "value": "Faster",
-      "note": "releases through automated CI/CD pipelines"
+      "title": "p95 latency",
+      "value": "40x",
+      "note": "8s → 200ms at 500 users, after fixing slow DB queries"
     },
     {
       "title": "Tooling cost",

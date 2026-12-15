@@ -8,13 +8,13 @@
           "title": "DevOps Engineer",
           "start": "Aug 2026",
           "description": [
-            "Took the k3s and monitoring setup I built as an intern and rolled it out to more production servers and project environments.",
-            "Handle infrastructure and deployments for Gujarat Government projects, which have strict uptime and performance requirements.",
-            "Built CI/CD pipelines for production that cut build, test and deploy time.",
+            "Manage infrastructure for Gujarat Government applications: rolling-update deployments and two-level autoscaling, with GCP VM autoscaling set up in Terraform and Kubernetes HPA scaling on average CPU utilization.",
+            "Took the k3s and monitoring setup I built as an intern and rolled it out to production. CI/CD now covers 100+ apps across Staging, UAT and Prod.",
+            "Automated nightly production database backups to off-server storage, with 20-day retention and tested restores.",
             "Moved Staging and UAT application config from ConfigMaps and Secrets to Infisical, synced by its Kubernetes operator, with zero-downtime auto-reload when a value changes.",
-            "Security fix: moved Spring Actuator to an internal port after finding that the public gateway exposed the internal stack and service map.",
+            "Found that the public gateway exposed the internal service map, and closed it by moving Spring Boot Actuator to an internal-only port.",
             "Replaced TCP probes with Actuator startup, liveness and readiness probes, so pods with broken config never receive traffic.",
-            "Separated the Staging and UAT pipelines using reusable workflows, environment protections and CODEOWNERS on workflow files.",
+            "Separated the Staging, UAT and Prod pipelines using reusable workflows, environment protections and CODEOWNERS on workflow files.",
             "Automated GitHub Projects to track the full delivery lifecycle, from requirements to development to QA. Tasks marked Ready for QA get linked test cases automatically, with retest rounds and required rejection reasons. Bugs follow their own lifecycle and are reassigned between developer and QA, PR events update statuses, and closing all tasks closes the parent Story, Feature and Epic. Built re-runnable Excel imports that loaded test cases and the requirement hierarchy, a weekly Excel report emailed to the PM, and a workflow that rolls the setup out to every repository."
           ]
         },
@@ -24,10 +24,10 @@
           "description": [
             "Moved staging servers from Apache and Tomcat to k3s, and swapped Prometheus for VictoriaMetrics and Loki so monitoring fit on low-resource machines.",
             "Moved 25 engineers from Jira and Bitbucket to GitHub Teams, with project management handled through GitHub Actions. Tooling went from $300 to $100 a month (67% less).",
-            "Built CI/CD pipelines for 80+ apps (React, Java, Python). Releases went from every two weeks to 2–3 a day, and most pipelines finish in under 2 minutes.",
-            "Replaced a shared all-access database user with a version-controlled DB pipeline, so every schema change is logged.",
-            "Centralized the staging databases and set up redundant MySQL and PostgreSQL instances so dev work kept going during the migration.",
-            "Load-tested app modules with k6."
+            "Built CI/CD pipelines for 70+ apps (React, Java, Python). Releases went from every two weeks to 2–3 a day, and most pipelines finish in under 2 minutes.",
+            "Load-tested app modules with k6 at 500 virtual users, traced the bottlenecks to slow database queries and fixed them. p95 latency dropped from 8s to 200ms (40x faster).",
+            "Replaced a shared all-access database user with a version-controlled Flyway pipeline, so every schema change is logged.",
+            "Centralized the staging databases and set up redundant MySQL and PostgreSQL instances so dev work kept going during the migration."
           ],
           "end": "Aug 2026"
         }
