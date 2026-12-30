@@ -13,6 +13,9 @@ const statusLabel: Record<Project["status"], string> = {
   archived: "Archived",
 };
 
+const prose =
+  "prose prose-sm max-w-none text-pretty text-muted-foreground dark:prose-invert prose-code:rounded prose-code:bg-secondary prose-code:px-1 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_p]:m-0";
+
 interface Props {
   project: Project;
   showImage?: boolean;
@@ -28,6 +31,7 @@ export default function ProjectCard({ project, showImage }: Props) {
     links,
     architecture,
     pipeline,
+    writeups,
   } = project;
 
   return (
@@ -64,9 +68,21 @@ export default function ProjectCard({ project, showImage }: Props) {
             {statusLabel[status]}
           </span>
         </div>
-        <Markdown className="prose prose-sm max-w-none text-pretty text-muted-foreground dark:prose-invert prose-code:rounded prose-code:bg-secondary prose-code:px-1 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_p]:m-0">
-          {description}
-        </Markdown>
+        <Markdown className={prose}>{description}</Markdown>
+        {showImage && writeups && (
+          <div className="divide-y border-y">
+            {writeups.map((w) => (
+              <details key={w.title} className="py-2.5">
+                <summary className="cursor-pointer text-sm font-medium">
+                  {w.title}
+                </summary>
+                <Markdown className={cn(prose, "pt-2 [&_p+p]:mt-2")}>
+                  {w.body}
+                </Markdown>
+              </details>
+            ))}
+          </div>
+        )}
         <p className="font-mono text-xs text-muted-foreground">
           {tags.join(" · ")}
         </p>

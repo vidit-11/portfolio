@@ -65,7 +65,9 @@ export function engineerYaml() {
       headline,
       about: about.join(" "),
       currentRole: { title: status.role, company: status.company },
-      skills: Object.fromEntries(stack.map((g) => [g.category, g.items])),
+      skills: Object.fromEntries(
+        stack.map((g) => [g.category.toLowerCase(), g.items]),
+      ),
       experience: career.flatMap((org) =>
         org.positions.map((p) => ({
           title: p.title,
@@ -87,7 +89,7 @@ export function engineerYaml() {
         certifications: certs.map((c) => ({
           name: c.name,
           issuer: c.issuer,
-          year: Number(c.year),
+          issued: c.year,
         })),
       }),
       projects: projects.map(projectSpec),

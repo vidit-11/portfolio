@@ -4,10 +4,10 @@
   "role": "DevOps Engineer",
   "location": "Ahmedabad, India",
   "avatar": "/img/avatar.png",
-  "headline": "I help teams ship faster and break less.",
+  "headline": "I look after Kubernetes clusters and CI/CD pipelines.",
   "about": [
-    "I'm a DevOps Engineer at Qpaix Infitech. I joined as an intern in January 2026 and went full-time in August. Most of my work is running our k3s clusters and monitoring in production, CI/CD for 100+ apps, and infrastructure for Gujarat Government projects, including autoscaling with Terraform on GCP and Kubernetes HPA.",
-    "I also built a highly available k3s cluster on desktop PCs to try out GitOps with Argo CD and secrets management with Infisical."
+    "I joined Qpaix Infitech as an intern in January 2026 and went full-time that August. Day to day I run our k3s clusters, keep the pipelines for 100+ apps working, and manage the servers behind Gujarat Government projects.",
+    "I also turned three desktop PCs into a k3s cluster to learn Argo CD and Infisical. I hit 28 problems along the way and wrote all of them down."
   ],
   "status": {
     "role": "DevOps Engineer",
@@ -16,24 +16,19 @@
   },
   "stats": [
     {
-      "title": "Apps on CI/CD",
+      "title": "Apps on our pipelines",
       "value": "100+",
       "note": "React, Java and Python"
     },
     {
       "title": "p95 latency",
-      "value": "40x",
-      "note": "8s → 200ms at 500 users, after fixing slow DB queries"
+      "value": "8s → 200ms",
+      "note": "k6 with 500 virtual users, after fixing slow DB queries"
     },
     {
-      "title": "Tooling cost",
-      "value": "~67%",
-      "note": "$300 → $100 a month"
-    },
-    {
-      "title": "Reliability",
-      "value": "HA",
-      "note": "highly available setups built to survive failures"
+      "title": "Monthly tooling bill",
+      "value": "$300 → $100",
+      "note": "after moving off Jira and Bitbucket"
     }
   ]
 }

@@ -8,23 +8,12 @@ export default function Skills({ stack }: { stack: StackGroup[] }) {
         {stack.map((group) => (
           <div
             key={group.category}
-            className="flex flex-col gap-2 px-6 py-4 sm:flex-row sm:items-center sm:gap-6"
+            className="flex flex-col gap-1 px-6 py-3 sm:flex-row sm:items-baseline sm:gap-6"
           >
-            <dt className="w-32 shrink-0 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <dt className="w-32 shrink-0 text-sm text-muted-foreground">
               {group.category}
             </dt>
-            <dd>
-              <ul className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md bg-secondary px-2.5 py-1 text-sm"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </dd>
+            <dd className="text-sm">{group.items.join(", ")}</dd>
           </div>
         ))}
       </dl>

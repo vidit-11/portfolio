@@ -61,6 +61,10 @@ const project = z.object({
   architecture: diagram.optional(),
   // optional second diagram, e.g. the CI/CD flow
   pipeline: diagram.optional(),
+  // short debugging stories, shown on /projects
+  writeups: z
+    .array(z.object({ title: z.string(), body: z.string() }))
+    .optional(),
   tags: z.array(z.string()),
   links: z.array(iconLink),
 });

@@ -8,26 +8,26 @@
           "title": "DevOps Engineer",
           "start": "Aug 2026",
           "description": [
-            "Manage infrastructure for Gujarat Government applications: rolling-update deployments and two-level autoscaling, with GCP VM autoscaling set up in Terraform and Kubernetes HPA scaling on average CPU utilization.",
-            "Took the k3s and monitoring setup I built as an intern and rolled it out to production. CI/CD now covers 100+ apps across Staging, UAT and Prod.",
-            "Automated nightly production database backups to off-server storage, with 20-day retention and tested restores.",
-            "Moved Staging and UAT application config from ConfigMaps and Secrets to Infisical, synced by its Kubernetes operator, with zero-downtime auto-reload when a value changes.",
-            "Found that the public gateway exposed the internal service map, and closed it by moving Spring Boot Actuator to an internal-only port.",
-            "Replaced TCP probes with Actuator startup, liveness and readiness probes, so pods with broken config never receive traffic.",
-            "Separated the Staging, UAT and Prod pipelines using reusable workflows, environment protections and CODEOWNERS on workflow files.",
-            "Automated GitHub Projects to track the full delivery lifecycle, from requirements to development to QA. Tasks marked Ready for QA get linked test cases automatically, with retest rounds and required rejection reasons. Bugs follow their own lifecycle and are reassigned between developer and QA, PR events update statuses, and closing all tasks closes the parent Story, Feature and Epic. Built re-runnable Excel imports that loaded test cases and the requirement hierarchy, a weekly Excel report emailed to the PM, and a workflow that rolls the setup out to every repository."
+            "I manage the infrastructure for Gujarat Government applications. Releases are rolling updates, pods scale with HPA on average CPU, and the GCP VMs underneath autoscale through Terraform.",
+            "Took the k3s and monitoring setup from my internship to production. 100+ apps now go through CI/CD across Staging, UAT and Prod.",
+            "Set up nightly production database backups, stored off the server and kept for 20 days. I've tested the restores too.",
+            "Moved Staging and UAT config out of ConfigMaps and Secrets into Infisical. Change a value there and the apps reload without downtime.",
+            "Hardened the API gateway by moving Spring Boot Actuator to an internal-only port.",
+            "Replaced TCP probes with proper startup, liveness and readiness checks, so a pod with broken config never gets traffic.",
+            "Split the Staging, UAT and Prod pipelines with reusable workflows and environment protections. Workflow changes need a CODEOWNERS review.",
+            "Automated our GitHub Projects boards: test cases get linked when a task is ready for QA, PRs update statuses, and the PM gets a weekly Excel report by email."
           ]
         },
         {
           "title": "DevOps Intern",
           "start": "Jan 2026",
           "description": [
-            "Moved staging servers from Apache and Tomcat to k3s, and swapped Prometheus for VictoriaMetrics and Loki so monitoring fit on low-resource machines.",
-            "Moved 25 engineers from Jira and Bitbucket to GitHub Teams, with project management handled through GitHub Actions. Tooling went from $300 to $100 a month (67% less).",
-            "Built CI/CD pipelines for 70+ apps (React, Java, Python). Releases went from every two weeks to 2–3 a day, and most pipelines finish in under 2 minutes.",
-            "Load-tested app modules with k6 at 500 virtual users, traced the bottlenecks to slow database queries and fixed them. p95 latency dropped from 8s to 200ms (40x faster).",
-            "Replaced a shared all-access database user with a version-controlled Flyway pipeline, so every schema change is logged.",
-            "Centralized the staging databases and set up redundant MySQL and PostgreSQL instances so dev work kept going during the migration."
+            "Moved staging from Apache and Tomcat to k3s. Prometheus was too heavy for those servers, so I used VictoriaMetrics and Loki instead.",
+            "Moved 25 engineers from Jira and Bitbucket to GitHub, which took the bill from $300 to $100 a month.",
+            "Built CI/CD for 70+ React, Java and Python apps. We went from releasing every two weeks to 2–3 times a day, and most pipelines finish in under 2 minutes.",
+            "Load-tested our apps with k6 at 500 virtual users and found slow database queries behind the bottlenecks. Fixing them took p95 latency from 8s to 200ms.",
+            "Everyone used to share one all-access database user. Schema changes now go through a Flyway pipeline, so each one is logged.",
+            "Centralized the staging databases, with redundant MySQL and PostgreSQL, so developers could keep working during the migration."
           ],
           "end": "Aug 2026"
         }

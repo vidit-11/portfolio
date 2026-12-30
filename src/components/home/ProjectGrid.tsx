@@ -11,14 +11,14 @@ const ALL = "All";
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState(ALL);
 
-  // Only offer tags shared by 2+ projects, most common first
+  // Only offer tags shared by 2+ projects but not all of them, most common first
   const tags = useMemo(() => {
     const counts = new Map<string, number>();
     projects.forEach((p) =>
       p.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)),
     );
     return Array.from(counts)
-      .filter(([, n]) => n > 1)
+      .filter(([, n]) => n > 1 && n < projects.length)
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([t]) => t);
   }, [projects]);
@@ -53,7 +53,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
         {filtered.map((project) => (
           <ChaosTarget
             key={project.name}

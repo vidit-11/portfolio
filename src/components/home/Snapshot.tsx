@@ -42,7 +42,7 @@ export default function Snapshot({ career, stats }: Props) {
       </Card>
 
       <Card className="flex-1">
-        <dl className="grid h-full grid-cols-2 content-center gap-x-4 gap-y-6">
+        <dl className="flex h-full flex-col justify-center gap-5">
           {stats.map((s) => (
             <div key={s.title} className="flex flex-col gap-1">
               <dt className="text-sm text-muted-foreground">{s.title}</dt>

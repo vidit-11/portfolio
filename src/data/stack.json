@@ -1,19 +1,19 @@
 {
   "stack": [
     {
-      "category": "orchestration",
+      "category": "Orchestration",
       "items": ["Kubernetes", "k3s", "HPA", "Docker", "Helm", "etcd"]
     },
     {
-      "category": "ci/cd",
+      "category": "CI/CD",
       "items": ["GitHub Actions", "Jenkins", "Argo CD", "GitOps"]
     },
     {
-      "category": "observability",
+      "category": "Observability",
       "items": ["Grafana", "VictoriaMetrics", "Loki", "Prometheus"]
     },
     {
-      "category": "cloud & iac",
+      "category": "Cloud & IaC",
       "items": [
         "AWS",
         "GCP",
@@ -24,27 +24,27 @@
       ]
     },
     {
-      "category": "secrets",
+      "category": "Secrets",
       "items": ["Infisical", "ansible-vault"]
     },
     {
-      "category": "databases",
+      "category": "Databases",
       "items": ["MySQL", "PostgreSQL", "Flyway"]
     },
     {
-      "category": "scripting",
+      "category": "Scripting",
       "items": ["Python", "Shell"]
     },
     {
-      "category": "testing",
+      "category": "Testing",
       "items": ["k6"]
     },
     {
-      "category": "version control",
+      "category": "Version control",
       "items": ["Git", "GitHub", "GitHub Projects", "Bitbucket"]
     },
     {
-      "category": "networking",
+      "category": "Networking",
       "items": [
         "DNS",
         "Load balancing",

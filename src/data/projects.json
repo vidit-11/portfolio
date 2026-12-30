@@ -2,7 +2,21 @@
   "projects": [
     {
       "name": "Self-hosted HA Kubernetes Platform",
-      "description": "A proof of concept: three desktop PCs running a highly available k3s cluster (embedded etcd, so it keeps working if one node goes down), set up with Ansible. Argo CD deploys a Spring Boot service from a Helm config repo and syncs every change to the cluster. Next step: CI that builds immutable SHA-tagged images and commits the new tag to that repo. Secrets live in a self-hosted Infisical and reach pods through its Kubernetes operator. Traefik handles ingress and TLS, and Argo CD and Infisical are only reachable from the LAN. I kept a log of the 28 problems I hit and how I fixed each one.",
+      "description": "Three desktop PCs running k3s with embedded etcd, designed to tolerate losing one node. Ansible sets up the machines, Argo CD deploys a Spring Boot service from a Helm repo, and secrets come from a self-hosted Infisical. CI isn't wired in yet; that's next. I hit 28 problems building it and logged how I fixed each one.",
+      "writeups": [
+        {
+          "title": "My admin tools were open to the internet",
+          "body": "Once I forwarded ports 80 and 443, Argo CD and Infisical were reachable from outside. Their hostnames only worked on the LAN, but Traefik routes on the `Host` header, so anyone who sent the right one to our public IP could reach the login pages.\n\nI added an IP allowlist. For that to work, Traefik has to see real client IPs, so I ran it on every node with `externalTrafficPolicy: Local`. I tested it again from a phone hotspot, and both returned Forbidden."
+        },
+        {
+          "title": "Ansible could ping every node but couldn't use sudo",
+          "body": "Every playbook died with \"Timeout waiting for privilege escalation prompt\". SSH was fine, so I checked sudo itself. Newer Ubuntu ships sudo-rs, and Ansible doesn't recognise its password prompt.\n\nClassic sudo is still there as `sudo.ws`, so the fix was one line in the inventory: `ansible_become_exe: sudo.ws`."
+        },
+        {
+          "title": "I fixed the chart, but Argo CD kept failing",
+          "body": "I'd pushed the fix, but the app sat on \"retrying attempt #5\". Argo CD was still retrying the old broken revision. I had to run `argocd app terminate-op`, then sync again."
+        }
+      ],
       "status": "maintained",
       "tags": [
         "k3s",
@@ -179,7 +193,7 @@
     },
     {
       "name": "DevOps Pipeline & Kubernetes Research",
-      "description": "Compared kubeadm, kind, minikube and k3s on RAM and CPU use, and picked k3s for low-resource servers. Then built a build, test and deploy pipeline for Java and React apps on a self-hosted k3s cluster, with Grafana, VictoriaMetrics and Loki for metrics and logs.",
+      "description": "I needed a Kubernetes that would run on small servers, so I compared kubeadm, kind, minikube and k3s on RAM and CPU use. k3s won. I then built a pipeline on it for Java and React apps, with Grafana, VictoriaMetrics and Loki for metrics and logs.",
       "status": "completed",
       "tags": [
         "k3s",
@@ -266,73 +280,6 @@
           ["k3s", "vm", "vh"],
           ["vm", "grafana"],
           ["loki", "grafana", "hv"]
-        ]
-      }
-    },
-    {
-      "name": "Automated Receipt Processing",
-      "description": "A serverless expense tracker on AWS. Uploading a receipt image to S3 triggers a Lambda function. Textract reads the fields and line items (over 95% accuracy), the results go into DynamoDB, and SES emails the user a summary.",
-      "status": "completed",
-      "tags": ["Python", "S3", "Lambda", "Textract", "DynamoDB", "SES"],
-      "links": [
-        {
-          "name": "Source",
-          "href": "https://github.com/vidit-11/receipt-automation",
-          "icon": "github"
-        }
-      ],
-      "architecture": {
-        "groups": [
-          {
-            "label": "AWS · serverless",
-            "x": 20,
-            "y": 25,
-            "w": 460,
-            "h": 255
-          }
-        ],
-        "nodes": [
-          {
-            "id": "s3",
-            "label": "S3 upload",
-            "x": 85,
-            "y": 150,
-            "note": "Uploading a receipt image here triggers the Lambda function."
-          },
-          {
-            "id": "lambda",
-            "label": "Lambda",
-            "x": 230,
-            "y": 150,
-            "note": "Python function that calls Textract, saves the results and sends the email."
-          },
-          {
-            "id": "textract",
-            "label": "Textract",
-            "x": 400,
-            "y": 70,
-            "note": "Reads key-value pairs and line items from receipt images, with over 95% accuracy."
-          },
-          {
-            "id": "dynamo",
-            "label": "DynamoDB",
-            "x": 400,
-            "y": 150,
-            "note": "Stores the parsed receipt data."
-          },
-          {
-            "id": "ses",
-            "label": "SES",
-            "x": 400,
-            "y": 230,
-            "note": "Emails the user what was read from the receipt."
-          }
-        ],
-        "edges": [
-          ["s3", "lambda"],
-          ["lambda", "textract"],
-          ["lambda", "dynamo"],
-          ["lambda", "ses"]
         ]
       }
     }
