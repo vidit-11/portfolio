@@ -282,6 +282,73 @@
           ["loki", "grafana", "hv"]
         ]
       }
+    },
+    {
+      "name": "Automated Receipt Processing",
+      "description": "Upload a photo of a receipt to S3 and a Lambda function sends it to Textract, which reads the fields and line items with over 95% accuracy. The results are saved in DynamoDB and you get a summary by email.",
+      "status": "completed",
+      "tags": ["Python", "S3", "Lambda", "Textract", "DynamoDB", "SES"],
+      "links": [
+        {
+          "name": "Source",
+          "href": "https://github.com/vidit-11/receipt-automation",
+          "icon": "github"
+        }
+      ],
+      "architecture": {
+        "groups": [
+          {
+            "label": "AWS · serverless",
+            "x": 20,
+            "y": 25,
+            "w": 460,
+            "h": 255
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s3",
+            "label": "S3 upload",
+            "x": 85,
+            "y": 150,
+            "note": "Uploading a receipt image here triggers the Lambda function."
+          },
+          {
+            "id": "lambda",
+            "label": "Lambda",
+            "x": 230,
+            "y": 150,
+            "note": "Python function that calls Textract, saves the results and sends the email."
+          },
+          {
+            "id": "textract",
+            "label": "Textract",
+            "x": 400,
+            "y": 70,
+            "note": "Reads key-value pairs and line items from receipt images, with over 95% accuracy."
+          },
+          {
+            "id": "dynamo",
+            "label": "DynamoDB",
+            "x": 400,
+            "y": 150,
+            "note": "Stores the parsed receipt data."
+          },
+          {
+            "id": "ses",
+            "label": "SES",
+            "x": 400,
+            "y": 230,
+            "note": "Emails the user what was read from the receipt."
+          }
+        ],
+        "edges": [
+          ["s3", "lambda"],
+          ["lambda", "textract"],
+          ["lambda", "dynamo"],
+          ["lambda", "ses"]
+        ]
+      }
     }
   ]
 }

@@ -20,14 +20,24 @@ export default function Header() {
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3 min-[360px]:px-4 sm:gap-4 sm:px-6">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-xs font-semibold sm:text-sm"
+          className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-background transition-opacity hover:opacity-80"
           title="Home"
+          aria-label="Home"
         >
-          <span className="size-2 rounded-full bg-brand" aria-hidden="true" />
-          {/* Just ~/ on small phones so the nav fits on one line */}
-          <span>
-            ~/<span className="hidden min-[390px]:inline">portfolio</span>
-          </span>
+          {/* Same >_ mark as the favicon */}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-[18px]"
+            aria-hidden="true"
+          >
+            <path d="m4 6 6 6-6 6" />
+            <path d="M13 18h7" className="stroke-brand" />
+          </svg>
         </Link>
         <div className="flex items-center min-[360px]:gap-1">
           <NavLinks links={navLinks} />
